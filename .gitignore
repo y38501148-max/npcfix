@@ -1,0 +1,43 @@
+# Gradle caches and build output
+.gradle/
+.gradle-home/
+build/
+
+# Forge/Minecraft local run data
+run/
+runs/
+logs/
+crash-reports/
+saves/
+world/
+worlds/
+
+# Compiled artifacts
+*.class
+*.hprof
+*.log
+
+# Local-only configuration and secrets
+.env
+.env.*
+local.properties
+gradle-local.properties
+
+# IDE/editor files
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.code-workspace
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
