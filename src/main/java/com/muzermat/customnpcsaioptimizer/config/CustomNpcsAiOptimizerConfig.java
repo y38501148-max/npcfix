@@ -16,6 +16,11 @@ public final class CustomNpcsAiOptimizerConfig {
     public static final ForgeConfigSpec.BooleanValue SKIP_COLLIDE_SCAN_WHEN_SCRIPTS_DISABLED;
     public static final ForgeConfigSpec.IntValue COLLIDE_SCAN_INTERVAL_TICKS;
     public static final ForgeConfigSpec.IntValue IDLE_NPC_INTERACTION_SEARCH_INTERVAL_TICKS;
+    public static final ForgeConfigSpec.BooleanValue OPTIMIZE_PLAYER_SCRIPT_GUI;
+    public static final ForgeConfigSpec.BooleanValue SKIP_UNCHANGED_PLAYER_SCRIPT_SAVES;
+    public static final ForgeConfigSpec.BooleanValue CACHE_PLAYER_SCRIPT_GUI_DATA;
+    public static final ForgeConfigSpec.IntValue PLAYER_SCRIPT_GUI_CACHE_TTL_TICKS;
+    public static final ForgeConfigSpec.BooleanValue ASYNC_PLAYER_SCRIPT_FILE_SAVES;
 
     static {
         ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
@@ -63,6 +68,24 @@ public final class CustomNpcsAiOptimizerConfig {
         IDLE_NPC_INTERACTION_SEARCH_INTERVAL_TICKS = builder
             .comment("Limits idle NPC-vs-NPC social interaction searches during wandering. Set 0 to keep CustomNPCs behavior.")
             .defineInRange("idle_npc_interaction_search_interval_ticks", 40, 0, 400);
+        builder.pop();
+
+        builder.push("customnpcs_player_script_gui");
+        OPTIMIZE_PLAYER_SCRIPT_GUI = builder
+            .comment("Master switch for server-side Player Scripts GUI optimizations.")
+            .define("optimize_player_script_gui", true);
+        SKIP_UNCHANGED_PLAYER_SCRIPT_SAVES = builder
+            .comment("Skip Player Scripts save packets when the submitted script data is identical to the server copy.")
+            .define("skip_unchanged_player_script_saves", true);
+        CACHE_PLAYER_SCRIPT_GUI_DATA = builder
+            .comment("Cache Player Scripts GUI data on the server to reduce repeated serialization when the page is opened.")
+            .define("cache_player_script_gui_data", true);
+        PLAYER_SCRIPT_GUI_CACHE_TTL_TICKS = builder
+            .comment("Maximum lifetime for cached Player Scripts GUI data. Set 0 to disable TTL expiry and rely on save invalidation.")
+            .defineInRange("player_script_gui_cache_ttl_ticks", 100, 0, 12000);
+        ASYNC_PLAYER_SCRIPT_FILE_SAVES = builder
+            .comment("Write player_scripts.json on a single background thread after applying player script changes in memory.")
+            .define("async_player_script_file_saves", true);
         builder.pop();
 
         SPEC = builder.build();

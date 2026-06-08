@@ -9,6 +9,9 @@
     "EventHooksMixin",
     "NearestAttackableTargetGoalMixin",
     "NPCAttackSelectorMixin",
+    "SPacketScriptGetMixin",
+    "SPacketScriptSaveMixin",
+    "ScriptControllerMixin",
     "TargetGoalAccessor"
   ],
   "injectors": {
