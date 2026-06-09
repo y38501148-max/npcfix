@@ -35,7 +35,9 @@ public abstract class ScriptControllerMixin {
         }
 
         playerScripts.load(compound);
-        lastPlayerUpdate = System.currentTimeMillis();
+        if (!CustomNpcsAiOptimizerConfig.DEFER_PLAYER_SCRIPT_LIVE_RELOADS.get()) {
+            lastPlayerUpdate = System.currentTimeMillis();
+        }
         PlayerScriptGuiDataCache.invalidate();
         PlayerScriptSaveDispatcher.saveAsync(new File(dir, "player_scripts.json"), compound);
         ci.cancel();

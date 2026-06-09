@@ -23,11 +23,15 @@ worlds/
 local.properties
 gradle-local.properties
 
+# Local decompiled dependency sources
+.decompiled/
+
 # IDE/editor files
 .idea/
 *.iml
 *.ipr
 *.iws
+.DS_Store
 .vscode/
 *.code-workspace
 

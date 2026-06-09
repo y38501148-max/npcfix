@@ -21,6 +21,7 @@ public final class CustomNpcsAiOptimizerConfig {
     public static final ForgeConfigSpec.BooleanValue CACHE_PLAYER_SCRIPT_GUI_DATA;
     public static final ForgeConfigSpec.IntValue PLAYER_SCRIPT_GUI_CACHE_TTL_TICKS;
     public static final ForgeConfigSpec.BooleanValue ASYNC_PLAYER_SCRIPT_FILE_SAVES;
+    public static final ForgeConfigSpec.BooleanValue DEFER_PLAYER_SCRIPT_LIVE_RELOADS;
 
     static {
         ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
@@ -86,6 +87,9 @@ public final class CustomNpcsAiOptimizerConfig {
         ASYNC_PLAYER_SCRIPT_FILE_SAVES = builder
             .comment("Write player_scripts.json on a single background thread after applying player script changes in memory.")
             .define("async_player_script_file_saves", true);
+        DEFER_PLAYER_SCRIPT_LIVE_RELOADS = builder
+            .comment("Avoid the large online-player script reload spike after saving the Player Scripts GUI. Saved changes are visible in the GUI and on disk, but already-online players keep their current script instances until relog/script reload/server restart.")
+            .define("defer_player_script_live_reloads", true);
         builder.pop();
 
         SPEC = builder.build();
