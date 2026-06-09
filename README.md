@@ -14,7 +14,7 @@
 把构建产物放进服务端 `mods` 目录：
 
 ```text
-build/libs/customnpcs-ai-optimizer-1.2.0.jar
+build/libs/customnpcs-ai-optimizer-1.2.1.jar
 ```
 
 服务端仍然必须安装 CustomNPCs。本优化补丁只需要放服务端，玩家客户端不需要放。

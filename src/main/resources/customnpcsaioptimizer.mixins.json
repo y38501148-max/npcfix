@@ -7,10 +7,12 @@
     "EntityAIWanderMixin",
     "EntityNPCInterfaceMixin",
     "EventHooksMixin",
+    "MobSpawnerNpcRespawnMixin",
     "NearestAttackableTargetGoalMixin",
     "NPCAttackSelectorMixin",
     "SPacketScriptGetMixin",
     "SPacketScriptSaveMixin",
+    "SPacketToolMobSpawnerMixin",
     "ScriptControllerMixin",
     "TargetGoalAccessor"
   ],
